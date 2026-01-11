@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Primeros Auxilios</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos clave de primeros auxilios, Heimlich, heridas, hemorragias, fracturas y quemaduras.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Evaluación de riesgos, uso de torniquete, gravedad de fracturas y quemaduras, ACV y cadena de supervivencia.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Atragantamiento, hemorragias, fractura de cadera, convulsiones, paro cardiorrespiratorio y ACV en el adulto mayor.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Maniobras Heimlich y RCP, posición lateral, control de sangrado, botiquín, inmersión y crisis diabéticas.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO 5 – PRIMEROS AUXILIOS (ADULTO MAYOR) ===
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Conceptos',
+      title: 'Qué son los primeros auxilios',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Son medidas inmediatas que se aplican en el lugar del incidente hasta la llegada del servicio de emergencia', color: 'green' },
+        { text: 'Sustituyen totalmente la atención médica profesional', color: 'red' },
+        { text: 'Deben priorizar siempre el autocuidado del rescatador y la seguridad de la escena', color: 'green' },
+        { text: 'Solo el personal de salud puede brindar primeros auxilios', color: 'red' }
+      ],
+      tutor: 'Pensá en “qué, dónde y hasta cuándo” se aplican los primeros auxilios.',
+      explanation: 'El módulo define primeros auxilios como medidas inmediatas en el sitio del incidente, priorizando la seguridad del auxiliador hasta el arribo del sistema sanitario.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Heimlich',
+      title: 'Obstrucción de vía aérea (OCAVE)',
+      instruction: 'Selecciona signos de obstrucción grave de la vía aérea.',
+      items: [
+        { text: 'Incapacidad para hablar o respirar', correct: true },
+        { text: 'Tos débil o inefectiva o ausencia de tos', correct: true },
+        { text: 'Coloración azulada de piel y mucosas (cianosis)', correct: true },
+        { text: 'Tos fuerte y efectiva', correct: false }
+      ],
+      tutor: 'Recordá el “signo universal de asfixia”: manos al cuello.',
+      explanation: 'La OCAVE se reconoce por dificultad respiratoria, tos inefectiva, imposibilidad de hablar y cianosis.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Heimlich técnica',
+      title: 'Maniobra de Heimlich en adultos',
+      instruction: 'Marca en verde los pasos correctos.',
+      items: [
+        { text: 'Colocar el puño cuatro dedos por encima del ombligo, en la línea media', color: 'green' },
+        { text: 'Presionar hacia atrás y arriba sobre el abdomen', color: 'green' },
+        { text: 'Dar golpes en la espalda en adultos con obstrucción completa', color: 'red' },
+        { text: 'Continuar las compresiones hasta expulsar el cuerpo extraño o pérdida de conciencia', color: 'green' }
+      ],
+      tutor: 'No mezcles el protocolo de adultos con el de lactantes.',
+      explanation: 'El módulo describe la maniobra abdominal de Heimlich y desaconseja los golpes en la espalda en obstrucción completa del adulto.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Heridas',
+      title: 'Tipos de heridas',
+      instruction: 'Selecciona clasificaciones de heridas mencionadas.',
+      items: [
+        { text: 'Abiertas y cerradas', correct: true },
+        { text: 'Simples y complicadas', correct: true },
+        { text: 'Por forma (puntiformes, lineales, estrelladas, en colgajo)', correct: true },
+        { text: 'Solo “graves” y “no graves” sin criterios', correct: false }
+      ],
+      tutor: 'Tené en cuenta profundidad, localización, extensión y riesgo de infección.',
+      explanation: 'El texto clasifica heridas según apertura, complejidad, forma, agente causal y riesgo de infección.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hemorragias',
+      title: 'Tipos de hemorragia',
+      instruction: 'Marca en verde las asociaciones correctas.',
+      items: [
+        { text: 'Capilar: sangrado superficial, fácil de controlar', color: 'green' },
+        { text: 'Venosa: flujo continuo, sin gran presión', color: 'green' },
+        { text: 'Arterial: chorro pulsátil, pérdida rápida de sangre', color: 'green' },
+        { text: 'Ningún sangrado externo es importante en primeros auxilios', color: 'red' }
+      ],
+      tutor: 'Recordá la frase del módulo: “ningún sangrado es menor, cada eritrocito cuenta”.',
+      explanation: 'Se describen hemorragias según vaso lesionado y se enfatiza que toda pérdida de sangre debe valorarse.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Fracturas',
+      title: 'Fracturas y luxaciones',
+      instruction: 'Selecciona afirmaciones correctas.',
+      items: [
+        { text: 'Fractura es ruptura o fisura de un hueso', correct: true },
+        { text: 'Luxación es separación anormal de los huesos de una articulación', correct: true },
+        { text: 'En prehospitalaria se maneja igual en cuanto a inmovilización básica', correct: true },
+        { text: 'Se debe “acomodar” el hueso en el lugar para ahorrar tiempo', correct: false }
+      ],
+      tutor: 'No intentes reducir ni recolocar: solo inmovilizá y derivá.',
+      explanation: 'El módulo indica inmovilizar, aplicar frío, no movilizar si hay sospecha de columna y derivar a centro especializado.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Conciencia',
+      title: 'Pérdida de conciencia',
+      instruction: 'Marca en verde opciones correctas.',
+      items: [
+        { text: 'Debe tratarse siempre como una emergencia', color: 'green' },
+        { text: 'Puede deberse a causas como hipoglucemia, hipotensión o arritmias', color: 'green' },
+        { text: 'Si el paciente no responde, se considera paro cardiorrespiratorio siempre', color: 'red' },
+        { text: 'Se utiliza el sistema AVDN para valorar el nivel de conciencia', color: 'green' }
+      ],
+      tutor: 'Diferenciá desmayo simple de compromiso neurológico grave.',
+      explanation: 'El texto detalla causas, síntomas y evaluación del nivel de conciencia con AVDN.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Convulsiones',
+      title: 'Crisis convulsivas',
+      instruction: 'Selecciona medidas correctas ante una convulsión.',
+      items: [
+        { text: 'Retirar objetos peligrosos alrededor del paciente', correct: true },
+        { text: 'Proteger la cabeza sin sujetar el cuerpo a la fuerza', correct: true },
+        { text: 'No introducir objetos en la boca', correct: true },
+        { text: 'Restringir totalmente los movimientos con fuerza', correct: false }
+      ],
+      tutor: 'Después, colocá al paciente en posición lateral de seguridad.',
+      explanation: 'El módulo distingue convulsión de desmayo y detalla el manejo seguro de la escena.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Quemaduras',
+      title: 'Quemaduras térmicas',
+      instruction: 'Marca en verde enunciados correctos.',
+      items: [
+        { text: 'Primer grado: enrojecimiento y dolor, afecta solo epidermis', color: 'green' },
+        { text: 'Segundo grado: ampollas y compromiso dérmico, muy dolorosas', color: 'green' },
+        { text: 'Tercer grado: piel negruzca o gris, puede no doler por destrucción nerviosa', color: 'green' },
+        { text: 'Siempre se debe aplicar hielo directamente sobre la quemadura', color: 'red' }
+      ],
+      tutor: 'No olvides considerar extensión, localización y edad del paciente.',
+      explanation: 'El texto clasifica quemaduras por profundidad, extensión, localización y causa, y prohíbe el uso de hielo directo.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Glucemia',
+      title: 'Hipoglucemia e hiperglucemia',
+      instruction: 'Selecciona intervenciones correctas cuando no hay glucómetro.',
+      items: [
+        { text: 'Si el paciente está despierto, darle algo dulce a comer o beber (no dietético)', correct: true },
+        { text: 'No dar nada por boca si está inconsciente o con dificultad para tragar', correct: true },
+        { text: 'Siempre es peligroso ofrecer azúcar en emergencias diabéticas', correct: false },
+        { text: 'Tranquilizar al paciente y derivar para tratamiento específico', correct: true }
+      ],
+      tutor: 'El módulo explica que suele ser más peligroso el déficit de azúcar que el exceso en ese contexto.',
+      explanation: 'Se destaca que ofrecer azúcar puede salvar una hipoglucemia y es poco probable que empeore una hiperglucemia aguda.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Autocuidado',
+      title: 'Seguridad del rescatador',
+      instruction: 'Explica por qué el módulo insiste en la seguridad del rescatador antes de asistir a la víctima.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('segurid') &&
+          (v.includes('escena') || v.includes('pelig') || v.includes('riesgo'))
+        );
+      },
+      tutor: 'Incluí la idea de “no sumar una víctima más”.',
+      explanation: 'El texto enfatiza valorar la escena y el autocuidado para evitar que el auxiliador se convierta en otra víctima.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Hemorragia grave',
+      title: 'Hemorragia potencialmente mortal',
+      instruction: 'Selecciona características de una hemorragia potencialmente mortal según la guía 2020.',
+      items: [
+        { text: 'Acumulación visible de sangre en el suelo', correct: true },
+        { text: 'Sangrado que no se detiene con presión directa inicial', correct: true },
+        { text: 'Sangrado a chorro o muy rápido', correct: true },
+        { text: 'Pequeña herida superficial con mínimo sangrado', correct: false }
+      ],
+      tutor: 'Pensá qué situaciones justifican el uso de torniquete o apósitos hemostáticos.',
+      explanation: 'La actualización 2020 distingue hemorragias comunes de las potencialmente mortales que requieren medidas avanzadas.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Torniquete',
+      title: 'Uso del torniquete',
+      instruction: 'Marca en verde recomendaciones actuales.',
+      items: [
+        { text: 'Usar torniquete comercial como primera línea en hemorragias extremas de extremidades', color: 'green' },
+        { text: 'Colocarlo lo antes posible en hemorragias incontrolables', color: 'green' },
+        { text: 'Aflojar periódicamente el torniquete para “dejar pasar sangre”', color: 'red' },
+        { text: 'Si no hay torniquete, usar presión manual directa y apósitos hemostáticos', color: 'green' }
+      ],
+      tutor: 'El médico del hospital decidirá cuándo retirar el torniquete.',
+      explanation: 'Las guías 2020 recomiendan torniquetes comerciales y apósitos hemostáticos para hemorragias graves.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Fracturas adulto mayor',
+      title: 'Fracturas en el adulto mayor',
+      instruction: 'Selecciona afirmaciones correctas sobre fracturas en personas mayores.',
+      items: [
+        { text: 'La fractura de cadera es muy frecuente por fragilidad ósea', correct: true },
+        { text: 'Pueden existir hemorragias internas importantes en fémur y pelvis', correct: true },
+        { text: 'El riesgo de shock hipovolémico aumenta con grandes fracturas', correct: true },
+        { text: 'En el adulto mayor todas las fracturas son leves', correct: false }
+      ],
+      tutor: 'Prestá especial atención a cadera, fémur y pelvis en ancianos.',
+      explanation: 'El módulo vincula osteoporosis, fracturas de cadera y riesgo de sangrado severo con shock.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Convulsiones vs desmayo',
+      title: 'Convulsión o desmayo',
+      instruction: 'Marca en verde signos más característicos de convulsión que de desmayo.',
+      items: [
+        { text: 'Rigidez generalizada y arqueo del cuerpo', color: 'green' },
+        { text: 'Movimientos espasmódicos de las extremidades', color: 'green' },
+        { text: 'Caída flácida al suelo sin sacudidas', color: 'red' },
+        { text: 'Periodo posterior de confusión y somnolencia (estado postictal)', color: 'green' }
+      ],
+      tutor: 'La clínica ayuda a distinguir el tipo de urgencia neurológica.',
+      explanation: 'El texto describe características motoras y el estado postictal propios de las convulsiones.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Quemaduras graves',
+      title: 'Criterios de gravedad en quemaduras',
+      instruction: 'Selecciona situaciones que empeoran el pronóstico.',
+      items: [
+        { text: 'Extensión mayor al 20 % en adultos', correct: true },
+        { text: 'Quemaduras de 2º y 3º grado', correct: true },
+        { text: 'Localización en cara, manos, pies, periné o articulaciones', correct: true },
+        { text: 'Pequeña quemadura de 1º grado en antebrazo', correct: false }
+      ],
+      tutor: 'También son graves las lesiones eléctricas, químicas y con compromiso respiratorio.',
+      explanation: 'El módulo detalla criterios de edad, extensión, localización y tipo de agente causal para valorar la gravedad.'
+    },
+    {
+      type: 'traffic',
+      badge: 'SVB',
+      title: 'Cadena de supervivencia 2020',
+      instruction: 'Marca en verde eslabones de la cadena de supervivencia del adulto.',
+      items: [
+        { text: 'Reconocimiento inmediato del paro y activación del SEM', color: 'green' },
+        { text: 'RCP de alta calidad precoz con énfasis en compresiones', color: 'green' },
+        { text: 'Desfibrilación temprana con DEA', color: 'green' },
+        { text: 'Reposo absoluto en cama sin RCP mientras llega la ambulancia', color: 'red' }
+      ],
+      tutor: 'No olvides soporte vital avanzado, cuidados postparo y recuperación.',
+      explanation: 'Las guías 2020 agregan un sexto eslabón (recuperación) e insisten en RCP temprana por testigos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'RCP calidad',
+      title: 'Elementos de RCP de calidad (adulto)',
+      instruction: 'Selecciona parámetros correctos para compresiones.',
+      items: [
+        { text: 'Profundidad de 5 a 6 cm en adultos', correct: true },
+        { text: 'Frecuencia de 100 a 120 compresiones por minuto', correct: true },
+        { text: 'Permitir expansión torácica completa', correct: true },
+        { text: 'Apoyarse sobre el tórax entre compresiones', correct: false }
+      ],
+      tutor: 'Recordá relación 30:2 y minimizar las pausas.',
+      explanation: 'El módulo especifica posición de manos, profundidad, frecuencia y necesidad de descompresión completa.'
+    },
+    {
+      type: 'traffic',
+      badge: 'CAB',
+      title: 'Secuencia CAB en RCP',
+      instruction: 'Marca en verde enunciados correctos.',
+      items: [
+        { text: 'La secuencia actual es CAB: Compresiones, Apertura de vía aérea, Ventilación', color: 'green' },
+        { text: 'Se prioriza iniciar compresiones torácicas rápidamente', color: 'green' },
+        { text: 'Las ventilaciones siempre deben ir antes de las compresiones', color: 'red' },
+        { text: 'Las compresiones solas son preferibles a no hacer nada si no se saben ventilar', color: 'green' }
+      ],
+      tutor: 'Esto busca facilitar la intervención de reanimadores legos.',
+      explanation: 'Las guías 2020 reiteran CAB para aumentar la probabilidad de que testigos inicien RCP.'
+    },
+    {
+      type: 'checklist',
+      badge: 'ACV',
+      title: 'Signos de ACV (Escala Cincinnati)',
+      instruction: 'Selecciona signos incluidos en la Escala de Cincinnati.',
+      items: [
+        { text: 'Asimetría facial al sonreír', correct: true },
+        { text: 'Debilidad o caída de un brazo al levantarlos', correct: true },
+        { text: 'Habla alterada o incoherente', correct: true },
+        { text: 'Dolor abdominal intenso sin otros signos neurológicos', correct: false }
+      ],
+      tutor: 'Inicio brusco de estos signos = emergencia, activar SEM de inmediato.',
+      explanation: 'El módulo presenta la escala simplificada para detección precoz de accidente cerebrovascular.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Heimlich',
+      title: 'Atragantamiento en adulto mayor',
+      instruction: 'Un adulto mayor se toma el cuello con las manos y no puede hablar ni toser. ¿Cómo actuarías paso a paso?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('maniobra') ||
+          v.includes('heimlich') ||
+          v.includes('puo') ||
+          v.includes('abdomen')
+        );
+      },
+      tutor: 'Mencioná ver la boca, no dar golpes en la espalda y aplicar compresiones abdominales.',
+      explanation: 'El módulo indica la maniobra de Heimlich en adultos conscientes con obstrucción completa.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Escena segura',
+      title: 'Seguridad en la escena',
+      instruction: 'Marca en verde ejemplos de buena gestión de la escena.',
+      items: [
+        { text: 'Comprobar peligros (tránsito, fuego, electricidad) antes de acercarse', color: 'green' },
+        { text: 'Ponerse guantes del botiquín si hay sangre', color: 'green' },
+        { text: 'Entrar corriendo a una zona de incendio sin protección', color: 'red' },
+        { text: 'Alejar curiosos que entorpezcan la atención', color: 'green' }
+      ],
+      tutor: 'Tu integridad es el primer eslabón de toda intervención.',
+      explanation: 'El texto subraya el autocuidado como objetivo ideal en todas las etapas de atención.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Heridas',
+      title: 'Manejo inicial de heridas',
+      instruction: 'Selecciona intervenciones adecuadas ante una herida abierta.',
+      items: [
+        { text: 'Controlar hemorragias con presión directa', correct: true },
+        { text: 'Limpiar alrededor con material limpio evitando contaminar más', correct: true },
+        { text: 'Retirar cuerpos extraños profundamente incrustados', correct: false },
+        { text: 'Cubrir con apósitos limpios o gasas estériles', correct: true }
+      ],
+      tutor: 'En empalamientos, estabilizá el objeto sin retirarlo.',
+      explanation: 'El módulo distingue empalamientos, evisceraciones y otros tipos que requieren derivación urgente.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hemorragia en extremidad',
+      title: 'Control de sangrado externo',
+      instruction: 'Marca en verde opciones correctas.',
+      items: [
+        { text: 'Aplicar presión manual directa sobre la herida', color: 'green' },
+        { text: 'Usar apósitos hemostáticos si están disponibles', color: 'green' },
+        { text: 'Colocar torniquete comercial proximal a la herida en hemorragia masiva', color: 'green' },
+        { text: 'Retirar el torniquete si el sangrado parece mejorar', color: 'red' }
+      ],
+      tutor: 'Recordá que el aflojamiento del torniquete corresponde al ámbito hospitalario.',
+      explanation: 'Las recomendaciones 2020 priorizan torniquetes en hemorragias potencialmente mortales de extremidades.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Fractura cadera',
+      title: 'Sospecha de fractura de cadera',
+      instruction: 'Selecciona signos que sugieren fractura de cadera en adulto mayor.',
+      items: [
+        { text: 'Dolor intenso en cadera tras caída', correct: true },
+        { text: 'Imposibilidad para ponerse de pie o cargar peso', correct: true },
+        { text: 'Miembro acortado y rotado hacia afuera', correct: true },
+        { text: 'Dolor leve que permite caminar sin dificultad', correct: false }
+      ],
+      tutor: 'En estos casos, evitá movilizar y solicitá traslado especializado.',
+      explanation: 'El módulo menciona la frecuencia y gravedad de fracturas de cadera por osteoporosis.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Convulsiones',
+      title: 'Convulsión súbita',
+      instruction: 'Marca en verde acciones correctas durante una convulsión.',
+      items: [
+        { text: 'Retirar objetos cercanos que puedan golpear al paciente', color: 'green' },
+        { text: 'Colocar algo blando debajo de la cabeza', color: 'green' },
+        { text: 'Abrir la boca a la fuerza para meter un objeto y “evitar que se muerda la lengua”', color: 'red' },
+        { text: 'Después, colocar al paciente en posición lateral de seguridad', color: 'green' }
+      ],
+      tutor: 'Respetá el curso de la convulsión, pero controla la seguridad.',
+      explanation: 'El texto detalla manejo intra-crisis y fase postictal.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Quemaduras químicas',
+      title: 'Quemaduras químicas',
+      instruction: 'Selecciona pasos correctos ante quemadura química.',
+      items: [
+        { text: 'Retirar al paciente del agente causal y desvestirlo', correct: true },
+        { text: 'Lavar con abundante agua por varios minutos', correct: true },
+        { text: 'Proteger tus manos y ojos con equipo adecuado', correct: true },
+        { text: 'Neutralizar el producto con otro químico casero', correct: false }
+      ],
+      tutor: 'Nunca intentes neutralizar: solo diluí y derivá.',
+      explanation: 'El módulo advierte contra el uso de neutralizantes químicos por riesgo de empeorar la lesión.'
+    },
+    {
+      type: 'traffic',
+      badge: 'SVB en casa',
+      title: 'Paro en el hogar',
+      instruction: 'Estás solo con un adulto mayor que colapsa, no responde ni respira. Marca en verde tu secuencia correcta.',
+      items: [
+        { text: 'Verificar respuesta y respiración', color: 'green' },
+        { text: 'Llamar o activar el SEM antes de iniciar RCP', color: 'green' },
+        { text: 'Iniciar rápidamente compresiones torácicas (CAB)', color: 'green' },
+        { text: 'Esperar a que llegue ayuda sin hacer nada más', color: 'red' }
+      ],
+      tutor: 'Si hay más personas, una llama y otra inicia RCP.',
+      explanation: 'Las guías recomiendan “llame primero” y comenzar compresiones en menos de 10 segundos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'DEA',
+      title: 'Uso del DEA en la escena',
+      instruction: 'Selecciona acciones correctas al usar un DEA.',
+      items: [
+        { text: 'Encender el equipo y seguir las instrucciones de voz', correct: true },
+        { text: 'Colocar los parches adhesivos en el tórax desnudo', correct: true },
+        { text: 'No tocar al paciente mientras el DEA analiza el ritmo', correct: true },
+        { text: 'Retirar los parches si el DEA indica “no choque aconsejado”', correct: false }
+      ],
+      tutor: 'Alterná ciclos de RCP con análisis del DEA según las indicaciones del equipo.',
+      explanation: 'El módulo detalla la secuencia de encendido, colocación de parches, análisis y choque.'
+    },
+    {
+      type: 'traffic',
+      badge: 'ACV agudo',
+      title: 'Sospecha de ACV',
+      instruction: 'Un adulto mayor presenta sonrisa asimétrica y brazo caído. Marca en verde lo que corresponde.',
+      items: [
+        { text: 'Considerar un ACV y activar de inmediato el SEM', color: 'green' },
+        { text: 'Controlar también el habla con una frase sencilla', color: 'green' },
+        { text: 'Esperar a ver si se le pasa solo', color: 'red' },
+        { text: 'Registrar hora de inicio de los síntomas', color: 'green' }
+      ],
+      tutor: 'El tiempo es cerebro: derivación urgente.',
+      explanation: 'El módulo muestra la importancia del reconocimiento precoz con Escala de Cincinnati y derivación rápida.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Botiquín',
+      title: 'Uso del botiquín',
+      instruction: 'Selecciona elementos que deberías identificar y saber usar en el botiquín.',
+      items: [
+        { text: 'Guantes descartables', correct: true },
+        { text: 'Gasas estériles y vendas', correct: true },
+        { text: 'Torniquete comercial (si está disponible)', correct: true },
+        { text: 'Medicamentos inyectables para administrar por cuenta propia', correct: false }
+      ],
+      tutor: 'Tu foco es material de protección y control de hemorragias/heridas.',
+      explanation: 'El módulo remarca el uso de guantes, vendas y torniquetes, sin indicar fármacos por legos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'ABC',
+      title: 'Evaluación inicial (ABC)',
+      instruction: 'Marca en verde acciones del ABC en una víctima inconsciente.',
+      items: [
+        { text: 'A: Asegurar vía aérea y revisar la boca', color: 'green' },
+        { text: 'B: Valorar respiración (ver, oír, sentir)', color: 'green' },
+        { text: 'C: Valorar circulación, pulso y grandes hemorragias', color: 'green' },
+        { text: 'Comenzar por examinar pies y manos sin revisar conciencia ni respiración', color: 'red' }
+      ],
+      tutor: 'En SVB se simplifica a valoración rápida de respuesta, respiración y signos vitales básicos.',
+      explanation: 'El módulo organiza la atención en evaluación primaria y secundaria siguiendo el ABC.'
+    },
+    {
+      type: 'checklist',
+      badge: 'RCP paso a paso',
+      title: 'Secuencia práctica de RCP',
+      instruction: 'Selecciona pasos correctos para iniciar RCP en adulto.',
+      items: [
+        { text: 'Colocar a la víctima en superficie firme y plana', correct: true },
+        { text: 'Iniciar compresiones torácicas en menos de 10 segundos', correct: true },
+        { text: 'Realizar ciclos de 30 compresiones por 2 ventilaciones', correct: true },
+        { text: 'Detener la RCP para comprobar pulso cada 10–15 segundos', correct: false }
+      ],
+      tutor: 'Minimizá interrupciones en las compresiones.',
+      explanation: 'El texto indica ciclos 30:2, frecuencia 100–120/min y pausa mínima entre ciclos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Posición lateral',
+      title: 'Posición lateral de seguridad',
+      instruction: 'Marca en verde pasos correctos.',
+      items: [
+        { text: 'Colocar el brazo más cercano en ángulo recto con el codo flexionado', color: 'green' },
+        { text: 'Girar el cuerpo en bloque, utilizando brazo y pierna opuestos', color: 'green' },
+        { text: 'Dejar la cabeza mirando hacia arriba para evitar pérdida de líquidos', color: 'red' },
+        { text: 'Asegurar que la boca quede orientada hacia abajo para drenaje', color: 'green' }
+      ],
+      tutor: 'Usá esta posición en inconsciente que respira y no presenta trauma grave sospechado.',
+      explanation: 'El módulo define principios de estabilidad, vía aérea permeable y drenaje de secreciones.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Hipoglucemia práctica',
+      title: 'Actuación ante sospecha de hipoglucemia',
+      instruction: 'Selecciona acciones correctas.',
+      items: [
+        { text: 'Dar azúcar si el paciente está consciente y puede tragar', correct: true },
+        { text: 'Observar si mejora nivel de conciencia después de ingerir azúcar', correct: true },
+        { text: 'No dar nada por boca si está somnoliento profundo o inconsciente', correct: true },
+        { text: 'Demorar la consulta médica si mejora un poco', correct: false }
+      ],
+      tutor: 'El alivio inicial no reemplaza la valoración médica posterior.',
+      explanation: 'El texto explica el equilibrio glucosa–insulina y la importancia de corregir hipoglucemias agudas.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hipotermia inmersión',
+      title: 'Asfixia por inmersión',
+      instruction: 'Marca en verde intervenciones apropiadas.',
+      items: [
+        { text: 'Realizar ventilación de rescate incluso dentro del agua si es posible', color: 'green' },
+        { text: 'Inmovilizar columna cervical si hay sospecha de trauma', color: 'green' },
+        { text: 'Practicar maniobra de Heimlich para sacar agua de pulmones', color: 'red' },
+        { text: 'Iniciar RCP y corregir hipotermia tras sacar a la víctima del agua', color: 'green' }
+      ],
+      tutor: 'Los pasos del módulo priorizan ventilación, RCP y calentamiento progresivo.',
+      explanation: 'El texto desaconseja la maniobra de Heimlich en ahogamiento y detalla corrección de hipotermia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Documentación',
+      title: 'Datos a registrar tras la emergencia',
+      instruction: 'Selecciona datos útiles para el traslado y el equipo médico.',
+      items: [
+        { text: 'Hora de inicio de los síntomas o del colapso', correct: true },
+        { text: 'Procedimientos realizados (Heimlich, RCP, DEA, torniquete)', correct: true },
+        { text: 'Cambios observados en la conciencia y respiración', correct: true },
+        { text: 'Solo tu opinión personal sobre lo que “cree que pasó”', correct: false }
+      ],
+      tutor: 'Lo registrado mejora la continuidad de la atención.',
+      explanation: 'Aunque el módulo no da un formato, resalta la coordinación con el SEM y la importancia de informar lo actuado.'
+    },
+    {
+      type: 'traffic',
+      badge: 'COVID y RCP',
+      title: 'RCP en contexto COVID-19',
+      instruction: 'Marca en verde recomendaciones adaptadas.',
+      items: [
+        { text: 'Priorización de compresiones torácicas si se teme contagio', color: 'green' },
+        { text: 'Uso de barrera o mascarilla si se realizan ventilaciones', color: 'green' },
+        { text: 'Omitir RCP por completo por miedo a contagio', color: 'red' },
+        { text: 'Garantizar tu protección personal siempre que sea posible', color: 'green' }
+      ],
+      tutor: 'El módulo menciona consideraciones especiales en pandemia para adultos y niños.',
+      explanation: 'Las guías incorporan medidas de protección en RCP sin dejar de brindar soporte vital.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Formación',
+      title: 'Formación continua en primeros auxilios',
+      instruction: 'Selecciona ideas centrales del módulo sobre capacitación.',
+      items: [
+        { text: 'La supervivencia mejora con entrenamiento regular en SVB', correct: true },
+        { text: 'Se necesita coordinación entre todos los componentes del sistema de emergencias', correct: true },
+        { text: 'Las demoras y la burocracia afectan la sobrevida', correct: true },
+        { text: 'Capacitar legos en RCP no hace diferencia en la comunidad', correct: false }
+      ],
+      tutor: 'Formar cuidadores y familiares es parte de la estrategia de salud pública.',
+      explanation: 'El texto vincula gestión de riesgos, sistemas bien organizados y capacitación con mayor supervivencia.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Envejecimiento y riesgo',
+      title: 'Envejecimiento y emergencias',
+      instruction: 'Marca en verde afirmaciones coherentes con la fisiología del envejecimiento.',
+      items: [
+        { text: 'El envejecimiento aumenta la vulnerabilidad ante emergencias', color: 'green' },
+        { text: 'No es una enfermedad, pero reduce la capacidad de mantener homeostasis', color: 'green' },
+        { text: 'Después de los 75 años se acentúan cambios clínicamente relevantes', color: 'green' },
+        { text: 'Todas las personas mayores presentan el mismo grado de deterioro', color: 'red' }
+      ],
+      tutor: 'Relacioná fragilidad con respuesta al trauma, ACV y paro en ancianos.',
+      explanation: 'El módulo describe el envejecimiento como proceso universal, progresivo y muy heterogéneo entre individuos.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
